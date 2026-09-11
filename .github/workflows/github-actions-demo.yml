@@ -6,7 +6,7 @@ jobs:
   if-Windows-else:
     runs-on: windows-latest
     env:
-      NEW_VAR: ${{ 5 + 9 }}
+      NEW_VAR: ${{ 1 == 1 }}
     steps:
       - name: condition 1
         if: runner.os == 'Windows'

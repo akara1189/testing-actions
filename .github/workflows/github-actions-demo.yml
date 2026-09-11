@@ -5,10 +5,12 @@ on: workflow_dispatch
 jobs:
   if-Windows-else:
     runs-on: windows-latest
+    env:
+      NEW_VAR: ${{ 5 + 9 }}
     steps:
       - name: condition 1
         if: runner.os == 'Windows'
         run: echo "The operating system on the runner is $env:RUNNER_OS."
       - name: condition 2
         if: runner.os != 'Windows'
-        run: echo "The operating system on the runner is not Windows, it's $RUNNER_OS."
+        run: echo "The operating system on the runner is not Windows, it's $RUNNER_OS. Also $NEW_VAR"

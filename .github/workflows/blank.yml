@@ -4,13 +4,8 @@ name: CI
 
 # Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  issues:
-    types:
-      - opened
-
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+  - push
+  - fork
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -26,8 +21,5 @@ jobs:
 
       # Runs a single command using the runners shell
       - name: Run a one-line script
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ISSUE_URL: ${{ github.event.issue.html_url }}
-        run: gh issue edit ${ISSUE_URL} --add-label "invalid"
+        run: echo 'Hello World!'
 
